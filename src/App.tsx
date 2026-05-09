@@ -5,10 +5,6 @@ type Theme = "theme-1" | "theme-2" | "theme-3";
 function App() {
     const [expression, setExpression] = useState("");
     const [result, setResult] = useState("");
-
-    // =====================
-    // THEME HANDLING
-    // =====================
     useEffect(() => {
         const body = document.body;
 
@@ -45,10 +41,6 @@ function App() {
             themeThree?.removeEventListener("click", t3);
         };
     }, []);
-
-    // =====================
-    // CALCULATION (ONLY ON '=')
-    // =====================
     const calculate = (exp: string) => {
         try {
             const clean = exp.replace(/x/g, "*");
@@ -67,9 +59,6 @@ function App() {
         }
     };
 
-    // =====================
-    // INPUT HANDLER
-    // =====================
     const appendValue = (val: string | number) => {
         const value = String(val);
 
@@ -81,37 +70,23 @@ function App() {
         setExpression((prev) => prev + value);
     };
 
-    // =====================
-    // DELETE
-    // =====================
     const handleDelete = () => {
         setExpression((prev) => prev.slice(0, -1));
         setResult("");
     };
-
-    // =====================
-    // RESET
-    // =====================
     const handleReset = () => {
         setExpression("");
         setResult("");
     };
 
-    // =====================
-    // EQUALS (=)
-    // =====================
     const handleCalculate = () => {
         const output = calculate(expression);
         setResult(output);
     };
 
-    // =====================
-    // UI
-    // =====================
     return (
         <main>
             <section className="calc">
-                {/* HEADER */}
                 <section className="calc__header">
                     <h1>calc</h1>
 
@@ -150,20 +125,16 @@ function App() {
                     </div>
                 </section>
 
-                {/* DISPLAY */}
                 <section className="calc__display result">
-                    {/* shows typed expression */}
                     <p id="result">{expression}</p>
 
-                    {/* ONLY updates on "=" */}
                     <p id="result-val" className="val">
                         {result}
                     </p>
                 </section>
 
-                {/* BUTTONS */}
                 <section className="calc__buttons">
-                    {[1, 2, 3].map((num) => (
+                    {[7, 8, 9].map((num) => (
                         <div
                             key={num}
                             className="buttons operators"
@@ -197,7 +168,7 @@ function App() {
                         <p>+</p>
                     </div>
 
-                    {[7, 8, 9].map((num) => (
+                    {[1, 2, 3].map((num) => (
                         <div
                             key={num}
                             className="buttons operators"
